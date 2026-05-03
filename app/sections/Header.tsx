@@ -1,0 +1,76 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import Link from "next/link";
+
+const Header = () => {
+  return (
+    <header className="flex flex-col lg:flex-row justify-between mx-0 mt-40 lg:mt-0 items-center  bg-center xl:mx-[10%] lg:mx-[7%] md:mx-[7%] lg:min-h-screen  ">
+      <section
+        className="w-full xl:w-[70%] relative pb-10 flex flex-col gap-4 lg:w-[70%]"
+        data-aos="fade-right"
+      >
+        <div className="flex flex-col gap-2">
+          <span className="text-lg">Hi, I'm</span>
+          <h1 className="font-bold text-6xl md:text-7xl font-display">
+            Farouk Mustapha
+          </h1>
+        </div>
+
+        <div className="relative">
+          <p className="mt-2 leading-relaxed text-base md:text-lg">
+            I build scalable web platforms and{" "}
+            <span className="text-[#E88D67] font-medium">
+              real-time 3D experiences
+            </span>{" "}
+            that run directly in the browser. My work combines modern frontend
+            development, full-stack systems, and computational thinking to
+            create performant, reliable products.
+            <br />
+            <br />
+            Let’s build something remarkable together.
+          </p>
+        </div>
+
+        <Button asChild variant={"outline"}>
+          <Link
+            target="_blank"
+            rel="noopener noreferrer"
+            href={"mailto:mustaphafarouk41@gmail.com"}
+            className="flex items-center border-black justify-center gap-3 px-5 py-2 font-medium w-max border-[1px] mt-5"
+          >
+            Get in Touch
+            <Image
+              alt="message"
+              src={"/svgs/message-programming.svg"}
+              width={25}
+              height={25}
+            />
+          </Link>
+        </Button>
+      </section>
+      <section
+        className=" w-full justify-center md:justify-center relative flex lg:justify-end items-center xl:w-[30%] h-[25rem] bg-center lg:bg-right bg-contain bg-no-repeat lg:w-[30%] group"
+        style={{ backgroundImage: "url('/svgs/profile-bg.svg')" }}
+        data-aos="zoom-in"
+      >
+        <div className="relative h-[18rem] w-[18rem] lg:h-[17rem] lg:w-[17rem]">
+          <Image
+            alt="profile image"
+            src={"/profile.webp"}
+            quality={100}
+            className="grayscale-[30%] contrast-[1.15] saturate-[1.1] transition-all"
+            style={{
+              borderRadius: "50%",
+              height: "100%",
+              width: "100%",
+            }}
+            objectFit="cover"
+            layout="fill"
+          />
+        </div>
+      </section>
+    </header>
+  );
+};
+export default Header;
